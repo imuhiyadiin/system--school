@@ -1,0 +1,14 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const auth_controller_1 = require("../controllers/auth.controller");
+const validation_middleware_1 = require("../middleware/validation.middleware");
+const schemas_1 = require("../models/schemas");
+const auth_middleware_1 = require("../middleware/auth.middleware");
+const router = (0, express_1.Router)();
+router.post('/register', (0, validation_middleware_1.validateRequest)(schemas_1.registerSchema), auth_controller_1.AuthController.register);
+router.post('/login', (0, validation_middleware_1.validateRequest)(schemas_1.loginSchema), auth_controller_1.AuthController.login);
+router.post('/verify', (0, validation_middleware_1.validateRequest)(schemas_1.verifySchema), auth_controller_1.AuthController.verify);
+router.post('/logout', auth_controller_1.AuthController.logout);
+router.get('/me', auth_middleware_1.authenticate, auth_controller_1.AuthController.me);
+exports.default = router;
